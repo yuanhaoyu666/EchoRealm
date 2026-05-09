@@ -1,0 +1,541 @@
+.shell {
+  min-height: 100vh;
+  padding: 28px;
+  color: #eef4ff;
+  background:
+    linear-gradient(180deg, rgba(7, 13, 26, 0.92), rgba(7, 13, 26, 0.98)),
+    url("/generated/anime-stage-bg.png") center / cover no-repeat;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Microsoft YaHei", sans-serif;
+}
+
+.layout {
+  display: grid;
+  gap: 18px;
+  width: min(1360px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  padding: 8px 0 4px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.header h1 {
+  margin: 8px 0 6px;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.header p,
+.lockPanel p,
+.metric span,
+.panelTitle,
+.difficultyRow span,
+.rankRow small,
+.sourceRow span,
+.tableHead,
+.tableRow span,
+.empty {
+  color: #9aa8bd;
+}
+
+.kicker,
+.panelTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kicker {
+  color: #60a5fa;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.gameLink,
+.tokenForm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 8px;
+  padding: 0 16px;
+  color: #eef4ff;
+  background: rgba(14, 165, 233, 0.14);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric,
+.panel,
+.lockPanel {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.metric {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px 10px;
+  padding: 18px;
+}
+
+.metric svg {
+  color: #7dd3fc;
+}
+
+.metric strong {
+  grid-column: 1 / -1;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.twoColumn,
+.twoColumnWide {
+  display: grid;
+  gap: 12px;
+}
+
+.twoColumn {
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
+.twoColumnWide {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.panel {
+  min-width: 0;
+  padding: 18px;
+}
+
+.panelTitle {
+  margin-bottom: 16px;
+}
+
+.panelTitle h2 {
+  margin: 0;
+  color: #eef4ff;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.dailyChart {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(32px, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-height: 190px;
+}
+
+.dayColumn {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 6px;
+  align-items: end;
+  height: 180px;
+  text-align: center;
+}
+
+.dayColumn > span {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #38bdf8, #2563eb);
+}
+
+.dayColumn small {
+  color: #9aa8bd;
+  font-size: 11px;
+}
+
+.difficultyList,
+.rankList,
+.playerList,
+.sourceList {
+  display: grid;
+  gap: 10px;
+}
+
+.playerRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 80px 80px 90px 90px minmax(130px, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #eef4ff;
+  background: rgba(30, 41, 59, 0.46);
+  text-decoration: none;
+}
+
+.playerRow span,
+.playerRow small {
+  color: #9aa8bd;
+}
+
+.selectedPlayer {
+  border-color: rgba(125, 211, 252, 0.5);
+  background: rgba(14, 165, 233, 0.16);
+}
+
+.difficultyRow,
+.sourceRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.58);
+}
+
+.difficultyRow div {
+  display: grid;
+  gap: 4px;
+}
+
+.difficultyRow b,
+.sourceRow b,
+.rankRow em {
+  color: #86efac;
+  font-style: normal;
+}
+
+.rankRow {
+  display: grid;
+  grid-template-columns: 34px minmax(130px, 1.1fr) minmax(100px, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.rankNo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #bae6fd;
+  background: rgba(14, 165, 233, 0.16);
+  font-weight: 900;
+}
+
+.rankRow div {
+  min-width: 0;
+}
+
+.rankRow strong,
+.rankRow small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankBar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.rankBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+}
+
+.sourceRow {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+}
+
+.sourceRow strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sourceIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #bae6fd;
+  background: rgba(14, 165, 233, 0.16);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.catalogGrid div {
+  display: grid;
+  gap: 8px;
+  min-height: 82px;
+  padding: 14px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.58);
+}
+
+.catalogGrid span {
+  color: #9aa8bd;
+  font-size: 13px;
+}
+
+.catalogGrid strong {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+.tableHead,
+.tableRow {
+  display: grid;
+  grid-template-columns: 120px minmax(110px, 0.9fr) minmax(150px, 1.3fr) minmax(120px, 1fr) 80px 70px 90px 80px 70px;
+  gap: 12px;
+  min-width: 1040px;
+  align-items: center;
+  padding: 11px 0;
+}
+
+.tableHead {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.tableRow {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.win {
+  color: #86efac;
+}
+
+.loss {
+  color: #fb7185;
+}
+
+.empty {
+  margin: 0;
+  padding: 26px 0;
+}
+
+.lockPanel {
+  display: grid;
+  gap: 18px;
+  width: min(420px, 100%);
+  margin: 20vh auto 0;
+  padding: 28px;
+}
+
+.lockPanel svg {
+  color: #7dd3fc;
+}
+
+.lockPanel h1 {
+  margin: 0;
+}
+
+.tokenForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.tokenForm input {
+  min-width: 0;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 8px;
+  outline: none;
+  padding: 0 12px;
+  color: #eef4ff;
+  background: rgba(2, 6, 23, 0.74);
+}
+
+@media (max-width: 980px) {
+  .shell {
+    min-height: 100svh;
+    padding: 18px;
+  }
+
+  .metricGrid,
+  .twoColumn,
+  .twoColumnWide,
+  .catalogGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dailyChart {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .shell {
+    padding: 10px;
+  }
+
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .metric,
+  .panel,
+  .lockPanel {
+    border-radius: 8px;
+  }
+
+  .metric {
+    padding: 14px;
+  }
+
+  .metric strong {
+    font-size: 26px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .headerActions {
+    justify-content: stretch;
+  }
+
+  .headerActions .gameLink {
+    flex: 1;
+  }
+
+  .playerRow {
+    grid-template-columns: 1fr auto auto;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .playerRow span:nth-of-type(3),
+  .playerRow span:nth-of-type(4),
+  .playerRow small {
+    grid-column: 1 / -1;
+  }
+
+  .rankRow {
+    grid-template-columns: 30px 1fr auto;
+    gap: 8px;
+  }
+
+  .rankBar,
+  .rankRow em {
+    grid-column: 2 / -1;
+  }
+
+  .sourceRow,
+  .difficultyRow {
+    grid-template-columns: 1fr auto;
+    padding: 10px;
+  }
+
+  .sourceRow span:nth-of-type(2),
+  .sourceRow b {
+    grid-column: 2;
+  }
+
+  .dailyChart {
+    grid-template-columns: repeat(14, 34px);
+    min-height: 160px;
+    padding-bottom: 4px;
+  }
+
+  .dayColumn {
+    height: 150px;
+  }
+
+  .table {
+    overflow-x: visible;
+  }
+
+  .tableHead {
+    display: none;
+  }
+
+  .tableRow {
+    grid-template-columns: 1fr auto;
+    min-width: 0;
+    gap: 6px 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.42);
+  }
+
+  .tableRow span,
+  .tableRow strong,
+  .tableRow b {
+    min-width: 0;
+  }
+
+  .tableRow strong:nth-of-type(2) {
+    grid-column: 1 / -1;
+    font-size: 16px;
+  }
+
+  .tokenForm {
+    grid-template-columns: 1fr;
+  }
+
+  .tokenForm input,
+  .tokenForm button {
+    min-height: 42px;
+  }
+}

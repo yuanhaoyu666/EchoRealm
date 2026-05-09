@@ -1,0 +1,11 @@
+node_modules
+.next
+.netlify
+.data
+dev-server*.log
+.env
+.env*.local
+coverage
+dist
+out
+*.tsbuildinfo
